@@ -1,15 +1,16 @@
 import unittest
+from tests.base_test import BaseTest
 
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.wait import WebDriverWait
 
-class TestJavaScriptAlert(unittest.TestCase):
+class TestJavaScriptAlert(BaseTest):
     URL = 'https://the-internet.herokuapp.com/javascript_alerts'
 
     def setUp(self):
-        self.driver = webdriver.Chrome()
+        super().setUp()
 
         # Try opening the URL, close the window properly if there are exceptions
         try:
@@ -17,9 +18,6 @@ class TestJavaScriptAlert(unittest.TestCase):
         except Exception:
             self.driver.quit()
             raise
-
-    def tearDown(self):
-        self.driver.quit()
 
     def test_js_alert(self):
         # Find and click the button

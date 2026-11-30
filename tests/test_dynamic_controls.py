@@ -1,5 +1,6 @@
 
 import unittest
+from tests.base_test import BaseTest
 
 from selenium import webdriver
 from selenium.webdriver.common.by import By
@@ -7,11 +8,13 @@ from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
 
-class TestDynamicControls(unittest.TestCase):
+
+class TestDynamicControls(BaseTest):
     URL = 'https://the-internet.herokuapp.com/dynamic_controls'
 
     def setUp(self):
-        self.driver = webdriver.Chrome()
+        super().setUp()
+
         # Try opening the URL, close the window properly if there are exceptions
         try:
             self.driver.get(self.URL)
@@ -50,8 +53,6 @@ class TestDynamicControls(unittest.TestCase):
         current_text = field_input.get_attribute("value")
         self.assertEqual(current_text, input_text)
 
-    def tearDown(self):
-        self.driver.quit()
 
 if __name__ == '__main__':
     unittest.main()

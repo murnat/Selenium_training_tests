@@ -1,5 +1,6 @@
 
 import unittest
+from tests.base_test import BaseTest
 
 from selenium import webdriver
 from selenium.webdriver.common.by import By
@@ -7,14 +8,14 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.wait import WebDriverWait
 
 
-class TestLogin(unittest.TestCase):
+class TestLogin(BaseTest):
     URL = 'https://the-internet.herokuapp.com/login'
     USERNAME = 'tomsmith'
     PASSWORD = 'SuperSecretPassword!'
     INVALID_PASSWORD = 'WrongPassword'
 
     def setUp(self):
-        self.driver = webdriver.Chrome()
+        super().setUp()
 
         # Try opening the URL, close the window properly if there are exceptions
         try:
@@ -48,9 +49,6 @@ class TestLogin(unittest.TestCase):
         alert = WebDriverWait(self.driver, 5).until(EC.visibility_of_element_located((By.ID, 'flash')))
         self.assertIn('Your password is invalid!', alert.text)
         self.assertIn('/login', self.driver.current_url)
-
-    def tearDown(self):
-        self.driver.quit()
 
 
 if __name__ == '__main__':

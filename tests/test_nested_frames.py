@@ -1,14 +1,15 @@
 import unittest
+from tests.base_test import BaseTest
 
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 
 
-class TestNestedFrames(unittest.TestCase):
+class TestNestedFrames(BaseTest):
     URL = 'https://the-internet.herokuapp.com/nested_frames'
 
     def setUp(self):
-        self.driver = webdriver.Chrome()
+        super().setUp()
 
         # Try opening the URL, close the window properly if there are exceptions
         try:
@@ -16,9 +17,6 @@ class TestNestedFrames(unittest.TestCase):
         except Exception:
             self.driver.quit()
             raise
-
-    def tearDown(self):
-        self.driver.quit()
 
     def test_middle_frame(self):
         # Switch to the top frame and then to the second level frame

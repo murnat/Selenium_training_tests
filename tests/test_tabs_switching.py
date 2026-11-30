@@ -1,4 +1,5 @@
 import unittest
+from tests.base_test import BaseTest
 
 from selenium import webdriver
 from selenium.webdriver.common.by import By
@@ -6,11 +7,11 @@ from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
 
-class TestTabsSwitching(unittest.TestCase):
+class TestTabsSwitching(BaseTest):
     URL = 'https://the-internet.herokuapp.com/windows'
 
     def setUp(self):
-        self.driver = webdriver.Chrome()
+        super().setUp()
 
         # Try opening the URL, close the window properly if there are exceptions
         try:
@@ -18,9 +19,6 @@ class TestTabsSwitching(unittest.TestCase):
         except Exception:
             self.driver.quit()
             raise
-
-    def tearDown(self):
-        self.driver.quit()
 
     def test_new_tabs_opening(self):
         # Confirm the text is displayed
