@@ -1,0 +1,22 @@
+# Віртуальне середовище
+venv/
+.venv/
+env/
+
+# Кеш Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# PyCharm
+.idea/
+
+# Змінні середовища (паролі, ключі, локальні URL)
+.env
+
+# Артефакти тестів (підстав свої папки, якщо є)
+screenshots/
+reports/
+logs/
+*.log
+*_results.txt
